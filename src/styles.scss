@@ -1,0 +1,33 @@
+@import '@fontsource/fraunces/latin-700.css';
+@import '@fontsource/fraunces/latin-700-italic.css';
+@import '@fontsource/space-grotesk/latin-400.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+
+:root {
+  --ink: #22251d;
+  --paper: #f8f1e5;
+  --white: #fffdf8;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Space Grotesk', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body { margin: 0; }
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a { color: inherit; }
+
+button { font: inherit; }
+
+a { text-decoration: none; }
