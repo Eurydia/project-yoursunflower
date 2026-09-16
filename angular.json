@@ -67,8 +67,7 @@
         "deploy": {
           "builder": "angular-cli-ghpages:deploy",
           "options": {
-            "baseHref": "https://eurydia.github.io/project-yoursunflower/",
-            "cname": "yoursunflower.eurydia.work"
+            "baseHref": "https://eurydia.github.io/project-yoursunflower/"
           }
         }
       }
