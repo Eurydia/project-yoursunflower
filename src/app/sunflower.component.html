@@ -15,27 +15,30 @@
       @if (sound.muted()) {
         <path class="sound-stroke" d="m17 9 4 4m0-4-4 4" />
       } @else {
-        <path class="sound-stroke" d="M16 8.5c1.1 1 1.1 6 0 7M19 6c2.4 2.2 2.4 9.8 0 12" />
+        <path
+          class="sound-stroke"
+          d="M16 8.5c1.1 1 1.1 6 0 7M19 6c2.4 2.2 2.4 9.8 0 12"
+        />
       }
     </svg>
   </button>
 
   @for (burst of bursts(); track burst.id) {
-  <div class="confetti">
-    @for (piece of burst.pieces; track $index) {
-    <i
-      [class]="piece.shape"
-      [style.left.%]="piece.x"
-      [style.--start-y.vh]="piece.startY"
-      [style.--size.px]="piece.size"
-      [style.--delay.s]="piece.delay"
-      [style.--duration.s]="piece.duration"
-      [style.--drift.px]="piece.drift"
-      [style.--rotation.deg]="piece.rotation"
-      [style.--confetti-color]="piece.color"
-    ></i>
-    }
-  </div>
+    <div class="confetti">
+      @for (piece of burst.pieces; track $index) {
+        <i
+          [class]="piece.shape"
+          [style.left.%]="piece.x"
+          [style.--start-y.vh]="piece.startY"
+          [style.--size.px]="piece.size"
+          [style.--delay.s]="piece.delay"
+          [style.--duration.s]="piece.duration"
+          [style.--drift.px]="piece.drift"
+          [style.--rotation.deg]="piece.rotation"
+          [style.--confetti-color]="piece.color"
+        ></i>
+      }
+    </div>
   }
 
   <section class="sunflower-game" aria-label="Pushable sunflower">
@@ -62,7 +65,7 @@
     <div class="countdown" role="status" aria-label="Pushes remaining">
       <span class="countdown-squares" aria-hidden="true">
         @for (marker of countMarkers; track marker) {
-        <i [class.is-used]="marker > remainingPresses()"></i>
+          <i [class.is-used]="marker > remainingPresses()"></i>
         }
       </span>
       <span class="countdown-label">{{ remainingPresses() }} to go</span>
@@ -80,7 +83,7 @@
       >
         <span class="pixel-canvas" aria-hidden="true">
           @for (cell of pixelCells; track cell.index) {
-          <i [class]="pixelClass(cell)"></i>
+            <i [class]="pixelClass(cell)"></i>
           }
         </span>
       </button>
@@ -108,51 +111,40 @@
   </section>
 
   @if (letterOpen()) {
-  <div class="sunflower-letter-backdrop" (click)="closeLetter()">
-    <section
-      class="sunflower-letter-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="sunflower-letter-title"
-      (click)="$event.stopPropagation()"
-    >
-      <div class="sunflower-letter-rays" aria-hidden="true"></div>
-      <div class="sunflower-letter-paper">
-        <p class="sunflower-letter-kicker">A NOTE FOR YOU</p>
-        <h2 id="sunflower-letter-title">Biggest congratulations</h2>
-        <p>
-          It’s been a long time since we last met. I imagine a lot has changed
-          since high school, and I’m sure we’ve both grown in different ways.
-          Even so, I still remember you from back then. I always thought you
-          were smart, elegant, and charming in a way that felt completely
-          natural. You had a way of standing out to me, although I never told
-          you at the time.
-        </p>
-        <p>
-          I was surprised when I heard that you had become a teacher. For some
-          reason, I always imagined you working in business, perhaps as a
-          manager. You seemed like someone who could understand what needed to
-          be done, take responsibility, and earn people’s respect. Still, the
-          more I thought about it, the more teaching made sense. I can imagine
-          you being patient with your students, encouraging them, and becoming
-          someone they will remember long after leaving your classroom.
-        </p>
-        <p>
-          I wish you the very best for the future. I hope you continue to
-          inspire people and make a positive impression on those around you.
-          May you have good health, good luck in both big and small things,
-          and students who are kind, respectful, and well-behaved. Most
-          importantly, I hope you find happiness and succeed in everything you
-          choose to pursue.
-        </p>
-        <p class="sunflower-letter-ps">
-          PS: If you’re free sometime, would you like to grab coffee or tea?
-        </p>
-      </div>
-      <button class="sunflower-letter-close" type="button" (click)="closeLetter()">
-        Close
-      </button>
-    </section>
-  </div>
+    <div class="sunflower-letter-backdrop" (click)="closeLetter()">
+      <section
+        class="sunflower-letter-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sunflower-letter-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="sunflower-letter-rays" aria-hidden="true"></div>
+        <div class="sunflower-letter-paper">
+          <h2 id="sunflower-letter-title">✦CONGRATS✦</h2>
+          <p>
+            So much has changed since high school. Even so, I still remember you
+            from back then. I always thought you were smart, elegant, and
+            charming in your own way. You had a way of standing out to me,
+            although I never told you at the time.
+          </p>
+          <p>
+            I wish you the very best for the future. I hope you continue to
+            inspire people and make a positive impression on those around you.
+            May you have good health, good luck in both big and small things,
+            and students who are kind, respectful, and well-behaved. Most
+            importantly, I hope you find happiness and succeed in everything you
+            choose to pursue.
+          </p>
+        </div>
+        <button
+          class="sunflower-letter-close"
+          type="button"
+          (click)="closeLetter()"
+        >
+          Close
+        </button>
+      </section>
+    </div>
   }
 </main>

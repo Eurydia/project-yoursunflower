@@ -37,6 +37,12 @@
             "development": { "buildTarget": "sunflower:build:development" }
           },
           "defaultConfiguration": "development"
+        },
+        "deploy": {
+          "builder": "angular-cli-ghpages:deploy",
+          "options": {
+            "cname": "yoursunflower.eurydia.work"
+          }
         }
       }
     }
