@@ -1,0 +1,17 @@
+@for (burst of bursts(); track burst.id) {
+  <div class="confetti">
+    @for (piece of burst.pieces; track $index) {
+      <i
+        [class]="piece.shape"
+        [style.left.%]="piece.x"
+        [style.--start-y.vh]="piece.startY"
+        [style.--size.px]="piece.size"
+        [style.--delay.s]="piece.delay"
+        [style.--duration.s]="piece.duration"
+        [style.--drift.px]="piece.drift"
+        [style.--rotation.deg]="piece.rotation"
+        [style.--confetti-color]="piece.color"
+      ></i>
+    }
+  </div>
+}

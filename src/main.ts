@@ -1,7 +1,7 @@
 import "zone.js";
 import { bootstrapApplication } from "@angular/platform-browser";
-import { SunflowerComponent } from "./app/sunflower.component";
+import { SunflowerPageComponent } from "./app/components/sunflower-page/sunflower-page.component";
 
-bootstrapApplication(SunflowerComponent).catch((error: unknown) =>
+bootstrapApplication(SunflowerPageComponent).catch((error: unknown) =>
   console.error(error),
 );

@@ -1,0 +1,19 @@
+<button
+  class="sunflower-sound-fab"
+  [class.is-muted]="sound.muted()"
+  [title]="sound.muted() ? 'Turn sound on' : 'Turn sound off'"
+  type="button"
+  (click)="toggle()"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+    @if (sound.muted()) {
+      <path class="sound-stroke" d="m17 9 4 4m0-4-4 4" />
+    } @else {
+      <path
+        class="sound-stroke"
+        d="M16 8.5c1.1 1 1.1 6 0 7M19 6c2.4 2.2 2.4 9.8 0 12"
+      />
+    }
+  </svg>
+</button>

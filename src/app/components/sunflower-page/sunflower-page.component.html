@@ -1,0 +1,82 @@
+<main class="sunflower-scene" [class.is-complete]="isComplete()">
+  <div class="scene-field" aria-hidden="true">
+    <canvas #sceneCanvas class="scene-canvas"></canvas>
+  </div>
+
+  <app-sunflower-sound-toggle />
+
+  <app-sunflower-confetti [bursts]="bursts()" />
+
+  <section class="sunflower-game" aria-label="Pushable sunflower">
+    <svg
+      class="sunflower-arc sunflower-arc-top"
+      viewBox="0 0 760 190"
+      role="img"
+      aria-label="Biggest congratulations"
+    >
+      <defs>
+        <path id="sunflower-top-curve" d="M25 158 Q380 10 735 158" />
+      </defs>
+      <text>
+        <textPath
+          href="#sunflower-top-curve"
+          startOffset="50%"
+          text-anchor="middle"
+        >
+          BIGGEST CONGRATULATIONS
+        </textPath>
+      </text>
+    </svg>
+
+    <div class="countdown" role="status" aria-label="Pushes remaining">
+      <span class="countdown-squares" aria-hidden="true">
+        @for (marker of countMarkers; track marker) {
+          <i [class.is-used]="marker > remainingPresses()"></i>
+        }
+      </span>
+      <span class="countdown-label" [textContent]="remainingPresses() + ' to go'"></span>
+    </div>
+
+    <div class="sunflower-stage">
+      <button
+        class="sunflower-button"
+        [class.is-pushed]="isPushed()"
+        [class.press-phase-a]="pressPhase() === 'a'"
+        [class.press-phase-b]="pressPhase() === 'b'"
+        type="button"
+        (click)="pressSunflower()"
+        aria-label="Push the sunflower"
+      >
+        <span class="pixel-canvas" aria-hidden="true">
+          @for (cell of pixelCells; track cell.index) {
+            <i [class]="pixelClass(cell)"></i>
+          }
+        </span>
+      </button>
+    </div>
+
+    <svg
+      class="sunflower-arc sunflower-arc-bottom"
+      viewBox="0 0 760 190"
+      role="img"
+      aria-label="ยินดีด้วยนะไหมคนเก่งงง"
+    >
+      <defs>
+        <path id="sunflower-bottom-curve" d="M25 24 Q380 166 735 24" />
+      </defs>
+      <text>
+        <textPath
+          href="#sunflower-bottom-curve"
+          startOffset="50%"
+          text-anchor="middle"
+        >
+          ยินดีด้วยนะไหมคนเก่งงง
+        </textPath>
+      </text>
+    </svg>
+  </section>
+
+  @if (letterOpen()) {
+    <app-sunflower-letter (closed)="closeLetter()" />
+  }
+</main>

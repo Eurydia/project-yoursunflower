@@ -9,60 +9,30 @@ import {
   computed,
   signal,
 } from "@angular/core";
-import { SunflowerSoundService } from "./sunflower-sound.service";
-
-type PixelTone =
-  | "pixel-empty"
-  | "pixel-petal-bright"
-  | "pixel-petal-gold"
-  | "pixel-petal-ochre"
-  | "pixel-petal-shadow"
-  | "pixel-disk-outer"
-  | "pixel-disk"
-  | "pixel-seed-light"
-  | "pixel-seed-dark"
-  | "pixel-stem-dark"
-  | "pixel-stem"
-  | "pixel-leaf"
-  | "pixel-leaf-shadow"
-  | "pixel-outline"
-  | "pixel-drop-shadow";
-
-type PixelCell = {
-  index: number;
-  tone: PixelTone;
-};
-
-type Point = {
-  x: number;
-  y: number;
-};
-
-type ConfettiPiece = {
-  x: number;
-  startY: number;
-  size: number;
-  delay: number;
-  duration: number;
-  drift: number;
-  rotation: number;
-  color: string;
-  shape: "pixel" | "pixel-wide" | "pixel-tall";
-};
-
-type ConfettiBurst = {
-  id: number;
-  pieces: ConfettiPiece[];
-};
+import { SunflowerSoundService } from "../../services/sunflower-sound.service";
+import { SunflowerConfettiService } from "../../services/sunflower-confetti.service";
+import { SunflowerSoundToggleComponent } from "../sunflower-sound-toggle/sunflower-sound-toggle.component";
+import { SunflowerConfettiComponent } from "../sunflower-confetti/sunflower-confetti.component";
+import { SunflowerLetterComponent } from "../sunflower-letter/sunflower-letter.component";
+import type {
+  ConfettiBurst,
+  PixelCell,
+  PixelTone,
+  Point,
+} from "../../models/sunflower.model";
 
 @Component({
   selector: "app-sunflower",
   standalone: true,
-  imports: [],
-  templateUrl: "./sunflower.component.html",
-  styleUrl: "./sunflower.component.scss",
+  imports: [
+    SunflowerConfettiComponent,
+    SunflowerLetterComponent,
+    SunflowerSoundToggleComponent,
+  ],
+  templateUrl: "./sunflower-page.component.html",
+  styleUrl: "./sunflower-page.component.scss",
 })
-export class SunflowerComponent implements AfterViewInit, OnDestroy {
+export class SunflowerPageComponent implements AfterViewInit, OnDestroy {
   @ViewChild("sceneCanvas")
   private readonly sceneCanvas?: ElementRef<HTMLCanvasElement>;
 
@@ -75,6 +45,7 @@ export class SunflowerComponent implements AfterViewInit, OnDestroy {
   protected readonly pixelCells = this.createPixelCells();
   protected readonly bursts = signal<ConfettiBurst[]>([]);
   protected readonly sound = inject(SunflowerSoundService);
+  private readonly confetti = inject(SunflowerConfettiService);
   private pressTimer: ReturnType<typeof setTimeout> | undefined;
   private nextBurstId = 0;
   private readonly celebrationTimers: Array<ReturnType<typeof setTimeout>> = [];
@@ -131,7 +102,7 @@ export class SunflowerComponent implements AfterViewInit, OnDestroy {
 
   private triggerConfetti(): void {
     const burstId = this.nextBurstId++;
-    const burst: ConfettiBurst = { id: burstId, pieces: this.createConfetti() };
+    const burst: ConfettiBurst = { id: burstId, pieces: this.confetti.createBurst() };
     this.bursts.update((bursts) => [...bursts, burst]);
 
     this.celebrationTimers.push(
@@ -139,24 +110,6 @@ export class SunflowerComponent implements AfterViewInit, OnDestroy {
         this.bursts.update((bursts) => bursts.filter(({ id }) => id !== burstId));
       }, 6500),
     );
-  }
-
-  private createConfetti(): ConfettiPiece[] {
-    const colors = ["#f26649", "#d93b28", "#f6b7bf", "#f4c64e", "#3e6c3d", "#fffdf8"];
-    const shapes: ConfettiPiece["shape"][] = ["pixel", "pixel-wide", "pixel-tall"];
-    const pieceCount = 64 + Math.floor(Math.random() * 29);
-
-    return Array.from({ length: pieceCount }, () => ({
-      x: 2 + Math.random() * 96,
-      startY: -34 + Math.random() * 54,
-      size: 4 + Math.random() * 7,
-      delay: Math.random() * 0.65,
-      duration: 1.9 + Math.random() * 3.6,
-      drift: -180 + Math.random() * 360,
-      rotation: (Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 1080),
-      color: colors[Math.floor(Math.random() * colors.length)],
-      shape: shapes[Math.floor(Math.random() * shapes.length)],
-    }));
   }
 
   private drawScene(): void {

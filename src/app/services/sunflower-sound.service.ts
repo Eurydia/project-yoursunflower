@@ -1,6 +1,8 @@
 import { Injectable, type OnDestroy, signal } from "@angular/core";
 
-@Injectable({ providedIn: "root" })
+@Injectable({
+  providedIn: "root",
+})
 export class SunflowerSoundService implements OnDestroy {
   readonly muted = signal(false);
 

@@ -1,0 +1,30 @@
+<div class="sunflower-letter-backdrop" (click)="close()">
+  <section
+    class="sunflower-letter-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sunflower-letter-title"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="sunflower-letter-rays" aria-hidden="true"></div>
+    <div class="sunflower-letter-paper">
+      <h2 id="sunflower-letter-title">✦CONGRATS✦</h2>
+      <p>
+        So much has changed since high school. Even so, I still remember you
+        from back then. I always thought you were smart, elegant, and charming
+        in your own way. You had a way of standing out to me, although I never
+        told you at the time.
+      </p>
+      <p>
+        I wish you the very best for the future. I hope you continue to inspire
+        people and make a positive impression on those around you. May you have
+        good health, good luck in both big and small things, and students who
+        are kind, respectful, and well-behaved. Most importantly, I hope you
+        find happiness and succeed in everything you choose to pursue.
+      </p>
+    </div>
+    <button class="sunflower-letter-close" type="button" (click)="close()">
+      Close
+    </button>
+  </section>
+</div>

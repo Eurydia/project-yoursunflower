@@ -2,39 +2,6 @@
   display: block;
 }
 
-.sunflower-sound-fab {
-  position: fixed;
-  z-index: 100;
-  right: clamp(16px, 2.5vw, 30px);
-  bottom: clamp(16px, 2.5vw, 30px);
-  display: grid;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  place-items: center;
-  border: 2px solid var(--sunflower-outline);
-  border-radius: 50%;
-  background: var(--cloud);
-  box-shadow: 4px 5px 0 rgb(60 48 38 / 30%);
-  cursor: pointer;
-}
-
-.sunflower-sound-fab.is-muted { background: var(--petal-shadow); }
-
-.sunflower-sound-fab svg {
-  display: block;
-  width: 24px;
-  height: 24px;
-  fill: var(--ink);
-}
-
-.sunflower-sound-fab .sound-stroke {
-  fill: none;
-  stroke: var(--ink);
-  stroke-linecap: square;
-  stroke-width: 2;
-}
-
 .sunflower-scene {
   --flower-pixel: max(4px, min(0.75vw, 0.875dvh));
   --flower-width: max(256px, min(48vw, 56dvh));
@@ -178,37 +145,6 @@
   height: var(--flower-height);
 }
 
-.confetti {
-  position: absolute;
-  z-index: 12;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.confetti i {
-  position: absolute;
-  top: var(--start-y);
-  display: block;
-  width: var(--size);
-  height: var(--size);
-  border: 1px solid rgb(34 37 29 / 55%);
-  background: var(--confetti-color);
-  box-shadow: 2px 2px 0 rgb(34 37 29 / 18%);
-  image-rendering: pixelated;
-  animation: fall var(--duration) steps(18, end) var(--delay) forwards;
-}
-
-.confetti i.pixel-wide {
-  width: calc(var(--size) * 1.7);
-  height: var(--size);
-}
-
-.confetti i.pixel-tall {
-  width: var(--size);
-  height: calc(var(--size) * 1.7);
-}
-
 .sunflower-arc {
   display: block;
   width: min(calc(100vw - 40px), 680px);
@@ -226,114 +162,6 @@
   paint-order: stroke fill;
   font-size: 50px;
   filter: drop-shadow(3px 4px 0 rgb(60 48 38 / 28%));
-}
-
-.sunflower-letter-backdrop {
-  position: fixed;
-  z-index: 30;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 22px;
-  background: rgb(31 50 35 / 72%);
-  animation: sunflower-backdrop-in 220ms ease-out both;
-}
-
-.sunflower-letter-dialog {
-  position: relative;
-  width: min(900px, 100%);
-  max-height: min(86dvh, 760px);
-  overflow-x: hidden;
-  overflow-y: auto;
-  border: 4px solid var(--sunflower-outline);
-  background: var(--petal-gold);
-  box-shadow: 10px 10px 0 var(--stem-dark);
-  color: var(--ink);
-  clip-path: polygon(0 12px, 12px 12px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0 calc(100% - 12px));
-  animation: sunflower-card-in 360ms steps(6, end) both;
-}
-
-.sunflower-letter-rays {
-  position: absolute;
-  z-index: 0;
-  inset: 0 0 auto;
-  height: 116px;
-  background: repeating-linear-gradient(135deg, rgb(255 248 220 / 88%) 0 12px, transparent 12px 24px);
-  opacity: 0.72;
-  pointer-events: none;
-}
-
-.sunflower-letter-paper {
-  position: relative;
-  z-index: 1;
-  margin: 34px 38px 16px;
-  padding: 28px 32px 30px;
-  overflow-wrap: anywhere;
-  border: 3px solid var(--sunflower-outline);
-  background: var(--cloud);
-  box-shadow: 5px 5px 0 rgb(60 48 38 / 26%);
-}
-
-.sunflower-letter-kicker {
-  margin: 0 0 12px;
-  color: var(--stem-dark);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.19em;
-}
-
-.sunflower-letter-paper h2 {
-  margin: 0 0 16px;
-  color: var(--disk-outer);
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-style: italic;
-  line-height: 0.9;
-}
-
-.sunflower-letter-paper p {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.58;
-}
-
-.sunflower-letter-paper p + p {
-  margin-top: 17px;
-}
-
-.sunflower-letter-paper .sunflower-letter-ps {
-  margin-top: 21px;
-  padding-top: 15px;
-  border-top: 2px dashed color-mix(in srgb, var(--sunflower-outline) 48%, transparent);
-  color: var(--disk-outer);
-  font-family: var(--font-display);
-  font-size: 1.07rem;
-  font-style: italic;
-  line-height: 1.35;
-}
-
-.sunflower-letter-close {
-  position: relative;
-  z-index: 1;
-  display: block;
-  margin: 0 auto 24px;
-  padding: 10px 20px;
-  border: 3px solid var(--sunflower-outline);
-  background: var(--cloud);
-  box-shadow: 3px 3px 0 var(--stem-dark);
-  color: var(--ink);
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.sunflower-letter-close:hover,
-.sunflower-letter-close:focus-visible {
-  background: var(--petal-bright);
-  transform: translate(-1px, -1px);
 }
 
 .game-copy {
@@ -480,22 +308,6 @@ h1 em {
   animation: sunflower-press-b 280ms steps(5, end);
 }
 
-@keyframes sunflower-backdrop-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes sunflower-card-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @keyframes sunflower-bob {
   0%,
   100% {
@@ -540,18 +352,6 @@ h1 em {
 
   100% {
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes fall {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -5vh, 0) rotate(0);
-  }
-  8% { opacity: 1; }
-  100% {
-    opacity: 0.95;
-    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--rotation));
   }
 }
 
@@ -611,8 +411,4 @@ h1 em {
     animation: none;
   }
 
-  .confetti i {
-    animation-duration: 1ms;
-    animation-delay: 0ms;
-  }
 }

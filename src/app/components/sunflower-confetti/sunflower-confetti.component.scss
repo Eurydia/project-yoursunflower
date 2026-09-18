@@ -1,0 +1,59 @@
+:host {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: var(--start-y);
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid rgb(34 37 29 / 55%);
+  background: var(--confetti-color);
+  box-shadow: 2px 2px 0 rgb(34 37 29 / 18%);
+  image-rendering: pixelated;
+  animation: fall var(--duration) steps(18, end) var(--delay) forwards;
+}
+
+.confetti i.pixel-wide {
+  width: calc(var(--size) * 1.7);
+  height: var(--size);
+}
+
+.confetti i.pixel-tall {
+  width: var(--size);
+  height: calc(var(--size) * 1.7);
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -5vh, 0) rotate(0);
+  }
+
+  8% { opacity: 1; }
+
+  100% {
+    opacity: 0.95;
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--rotation));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti i {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
