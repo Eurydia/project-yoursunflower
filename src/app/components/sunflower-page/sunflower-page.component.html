@@ -23,19 +23,10 @@
           startOffset="50%"
           text-anchor="middle"
         >
-          BIGGEST CONGRATULATIONS
+          ✦ CONGRATULATIONS ✦
         </textPath>
       </text>
     </svg>
-
-    <div class="countdown" role="status" aria-label="Pushes remaining">
-      <span class="countdown-squares" aria-hidden="true">
-        @for (marker of countMarkers; track marker) {
-          <i [class.is-used]="marker > remainingPresses()"></i>
-        }
-      </span>
-      <span class="countdown-label" [textContent]="remainingPresses() + ' to go'"></span>
-    </div>
 
     <div class="sunflower-stage">
       <button

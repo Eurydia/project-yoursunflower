@@ -202,45 +202,6 @@ h1 em {
   text-shadow: 1px 1px 0 rgb(255 248 220 / 58%);
 }
 
-.countdown {
-  display: flex;
-  min-height: 38px;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 2px 0 8px;
-  color: var(--stem-dark);
-  font-family: var(--font-body);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-shadow: 1px 1px 0 var(--cloud);
-}
-
-.countdown-squares {
-  display: inline-flex;
-  gap: 5px;
-}
-
-.countdown-squares i {
-  display: block;
-  width: 13px;
-  height: 13px;
-  border: 1px solid var(--stem-dark);
-  background: var(--petal-gold);
-  box-shadow: 2px 2px 0 rgb(60 48 38 / 24%);
-}
-
-.countdown-squares i.is-used {
-  background: var(--field-light);
-  box-shadow: none;
-}
-
-.countdown-label {
-  min-width: 42px;
-  text-align: left;
-}
-
 .sunflower-button {
   position: relative;
   display: grid;

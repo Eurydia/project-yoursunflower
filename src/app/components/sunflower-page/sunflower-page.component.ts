@@ -37,7 +37,6 @@ export class SunflowerPageComponent implements AfterViewInit, OnDestroy {
   private readonly sceneCanvas?: ElementRef<HTMLCanvasElement>;
 
   protected readonly remainingPresses = signal(5);
-  protected readonly countMarkers = [5, 4, 3, 2, 1];
   protected readonly isComplete = computed(() => this.remainingPresses() === 0);
   protected readonly letterOpen = signal(false);
   protected readonly isPushed = signal(false);
